@@ -2,14 +2,6 @@ import numpy as np
 
 
 def projection(x, u_max):
-    # proj_x = np.zeros(len(x))
-    # for i, x_i in enumerate(x):
-    #     if x_i >= u_max:
-    #         proj_x[i] = u_max
-    #     elif x_i <= -u_max:
-    #         proj_x[i] = -u_max
-    #     else:
-    #         proj_x[i] = x_i
     return np.maximum(np.minimum(x, u_max), -u_max)
 
 
@@ -28,17 +20,25 @@ def line_search(
     A,
     C,
     grad_f_u_k,
+    u_max,
     alpha_bar,
     rho=0.5,
     c=1e-4,
+    MAX_ITER=10,
 ):
     norm_squared = np.dot(grad_f_u_k, grad_f_u_k)
     alpha = alpha_bar
+    k = 0
     while (
-        f(u_k, z_t, A, C) - f(u_k - alpha * grad_f_u_k, z_t, A, C)
+        abs(
+            f(u_k, z_t, A, C)
+            - f(projection(u_k - alpha * grad_f_u_k, u_max), z_t, A, C)
+        )
         < c * alpha * norm_squared
+        and k < MAX_ITER
     ):
         alpha *= rho
+        k += 1
     return alpha
 
 
@@ -56,12 +56,11 @@ def projected_gradient_descent(
 ):
     u_k = u_0
 
-    for k in range(MAX_ITERATION):
+    for _ in range(MAX_ITERATION):
         grad_f_u_k = grad_f(u_k, z_t, A, C)
         if np.linalg.norm(grad_f_u_k) <= epsilon:
             return u_k
-        alpha = line_search(u_k, z_t, A, C, grad_f_u_k, alpha_bar, rho, c)
-
+        alpha = line_search(u_k, z_t, A, C, grad_f_u_k, u_max, alpha_bar, rho, c)
         u_k = projection(u_k - alpha * grad_f_u_k, u_max)
 
     return u_k
