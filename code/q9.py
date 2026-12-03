@@ -20,4 +20,4 @@ def simulate(z_0, T, A, C, nbr_steps, noise, u_max):
 
 def run(z_0, T, A, C, nbr_steps, noise, u_max):
     U, Z = simulate(z_0, T, A, C, nbr_steps, noise, u_max)
-    q4.plot(U, Z, u_max, ["../results/q9_controls.png", "../results/q9_state_norm.png"])
+    q4.plot(U, Z, u_max, ["../results/q9_state_norm.png", "../results/q9_controls.png"])

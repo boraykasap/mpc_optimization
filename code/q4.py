@@ -68,4 +68,4 @@ def plot(U, Z, u_max, figure_paths):
 
 def run(z_0, A, C, nbr_steps, noise, u_max):
     U, Z = simulate(z_0, A, C, nbr_steps, noise)
-    plot(U, Z, u_max, ["../results/q4_controls.png", "../results/q4_state_norm.png"])
+    plot(U, Z, u_max, ["../results/q4_state_norm.png", "../results/q4_controls.png"])
