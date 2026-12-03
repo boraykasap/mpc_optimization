@@ -22,7 +22,7 @@ def projected_gradient_descent(
     alpha,
     u_max,
     epsilon=1e-6,
-    MAX_ITERATION=100
+    MAX_ITERATION=1000
 ):
     u_k = projection(u_0, u_max)
     for _ in range(MAX_ITERATION):

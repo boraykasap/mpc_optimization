@@ -10,6 +10,6 @@ def mpcpgd(u_prev, z_t, T, A, C, u_max):
         C,
         1.0,
         u_max,
-        MAX_ITERATION=T,
+        MAX_ITERATION=1000,
     )
     return u_k
